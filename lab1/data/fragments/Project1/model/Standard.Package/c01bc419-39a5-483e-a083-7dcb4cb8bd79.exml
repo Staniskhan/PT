@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Use Case View" version="4">
+  <OBJECT>
+    <ID name="Use Case View" mc="Standard.Package" uid="c01bc419-39a5-483e-a083-7dcb4cb8bd79"/>
+    <PID name="project1" mc="Standard.Package" uid="dfd0e98f-11fa-4862-822c-82904bd36ccc"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Use Case View]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="Use Case Model" mc="Standard.Package" uid="07e229d6-2a07-41e0-a6e4-fc3b3aef98fe"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

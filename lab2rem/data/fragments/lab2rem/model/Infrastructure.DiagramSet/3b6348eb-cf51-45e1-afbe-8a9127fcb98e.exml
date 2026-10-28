@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="lab2rem" version="4">
+  <OBJECT>
+    <ID name="lab2rem" mc="Infrastructure.DiagramSet" uid="3b6348eb-cf51-45e1-afbe-8a9127fcb98e"/>
+    <PID name="lab2rem" mc="Standard.Project" uid="de4c6879-ea9e-4cd9-8079-e8b5f029cfe3"/>
+    <ATTRIBUTES>
+      <ATT name="Name"><![CDATA[lab2rem]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES></DEPENDENCIES>
+  </OBJECT>
+</EXT>

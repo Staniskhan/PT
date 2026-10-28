@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Use Case Model" version="4">
+  <OBJECT>
+    <ID name="Use Case Model" mc="Standard.Package" uid="c5a6bc1c-9b57-4dde-936a-1260a02d1658"/>
+    <PID name="Use Case View" mc="Standard.Package" uid="b2234719-7cd3-46e9-89c5-a346d4fd105d"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Use Case Model]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="Директор предприятия" mc="Standard.Actor" uid="e107720e-d566-44a7-a544-ef860eb8d933"/>
+        <COMPID name="Администратор" mc="Standard.Actor" uid="e3213edc-2ee3-4648-998b-6ee7b185dd81"/>
+        <COMPID name="Подписание документа" mc="Standard.UseCase" uid="926c6c47-1873-4a43-9509-d8e93602cfbb"/>
+        <COMPID name="Внесение данных о помещении" mc="Standard.UseCase" uid="746f4557-6492-41c6-9e2c-2195c8d60c05"/>
+        <COMPID name="Регистрация документа" mc="Standard.UseCase" uid="30b6af8b-b4d1-4a24-970b-9263165b2b9e"/>
+        <COMPID name="Руководитель" mc="Standard.Actor" uid="5a5ca2df-9415-4831-8f99-2bb8531b4482"/>
+        <COMPID name="Отчет: помещения на дату" mc="Standard.UseCase" uid="da9b9a9d-bfa5-42bb-967f-f2b7e4026d8d"/>
+        <COMPID name="Отчет: Иерархия подразделений" mc="Standard.UseCase" uid="80adae1a-1666-4d35-b663-211960e32b9a"/>
+        <COMPID name="Отчет: Динамика площадей" mc="Standard.UseCase" uid="d466307d-32c9-491e-9410-f07f2fad3e5c"/>
+        <COMPID name="Аутентификация пользователя" mc="Standard.UseCase" uid="0f268e40-c256-4310-95e2-1c3e02ee16ce"/>
+      </COMP>
+      <COMP relation="Product">
+        <COMPID name="Main" mc="Standard.UseCaseDiagram" uid="3d86f5b7-0fb0-41f1-a9f3-7474f09f0d3a"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

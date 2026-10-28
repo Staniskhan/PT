@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="lab2" version="4">
+  <OBJECT>
+    <ID name="lab2" mc="Infrastructure.DiagramSet" uid="33a4613e-25e5-456e-a192-3ab1448a48eb"/>
+    <PID name="lab2" mc="Standard.Project" uid="45c5844e-ec03-43ac-87f3-0e7a21056b59"/>
+    <ATTRIBUTES>
+      <ATT name="Name"><![CDATA[lab2]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES></DEPENDENCIES>
+  </OBJECT>
+</EXT>
