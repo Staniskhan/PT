@@ -1,2 +1,9 @@
-#Wed Oct 28 13:23:56 MSK 2026
+#Tue Nov 10 15:01:29 MSK 2026
 org.modelio.app.diagram.editor.OpenedDiagrams0='Main' {1c9c3454-bd18-4406-baab-07b86ac9815e} Standard.UseCaseDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams3='Activity Activity diagram' {614ba4d7-11d3-417a-85dc-e97126d56afb} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams4='Activity Activity diagram' {f76e87e3-156f-482f-82fc-085747c122bf} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams1='Activity Activity diagram' {41950479-3ccd-402d-bc07-8c8e1c7e482b} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams2='Activity Activity diagram' {50fc7847-1d45-4a02-b7c0-ac0571aa59be} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams7='Activity Activity diagram' {6cea2b63-a1af-4325-90ef-11de1a8897e8} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams5='Activity Activity diagram' {34cdd2c8-1cc4-4af4-81a9-721e40bec038} Standard.ActivityDiagram
+org.modelio.app.diagram.editor.OpenedDiagrams6='Activity Activity diagram' {dfdb2c5a-4c19-4b42-8407-1eb8f3622987} Standard.ActivityDiagram
