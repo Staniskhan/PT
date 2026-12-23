@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Модель (Entity)" version="4">
+  <OBJECT>
+    <ID name="Модель (Entity)" mc="Standard.Package" uid="2d713f4e-77e8-4ee1-9efd-9244063c9bde"/>
+    <PID name="Статическая модель" mc="Standard.Package" uid="e92799ec-b806-456d-96be-8c12697c9558"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Модель (Entity)]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="ОтчетИерархияПодразделений" mc="Standard.Class" uid="49009ba4-4e64-4827-ae3c-65494b32ba34"/>
+        <COMPID name="Пользователь" mc="Standard.Class" uid="ebb22260-d41c-4471-bd3c-f62d3e695a22"/>
+        <COMPID name="ПозицияДокумента" mc="Standard.Class" uid="139d7484-9350-4f18-9441-75835c484ffc"/>
+        <COMPID name="Руководитель" mc="Standard.Class" uid="7a0f72ae-3dfa-4b1c-a708-8d8e9437460d"/>
+        <COMPID name="Директор" mc="Standard.Class" uid="d52e3046-e14d-4dc5-a8c0-f66c82becf8b"/>
+        <COMPID name="Отчет" mc="Standard.Class" uid="bce6fe73-3ece-435f-9c32-a0829f781446"/>
+        <COMPID name="Администратор" mc="Standard.Class" uid="3ebe214a-45a0-47f0-a17e-5cce3678f15b"/>
+        <COMPID name="Подразделение" mc="Standard.Class" uid="121d5d6a-8a16-487c-a4b3-6b19629650d7"/>
+        <COMPID name="Помещение" mc="Standard.Class" uid="282a9800-f535-4070-969c-0b9d98c9d465"/>
+        <COMPID name="ОтчетДинамикаПлощадей" mc="Standard.Class" uid="565789c6-f08a-4cac-a487-cd98b7e4973e"/>
+        <COMPID name="ТипПомещения" mc="Standard.Class" uid="f88f348f-d5c2-405a-b62d-aa98f3506090"/>
+        <COMPID name="ОтчетПомещенияНаДату" mc="Standard.Class" uid="56325edd-d72d-44cb-ad58-d3a0ad1b2b13"/>
+        <COMPID name="Документ" mc="Standard.Class" uid="ee14ec77-2d8d-4b4f-a15c-0020de2d4dc9"/>
+      </COMP>
+      <COMP relation="Product">
+        <COMPID name="Диаграмма классов — Модель (Entity): пользователи и отчеты" mc="Standard.ClassDiagram" uid="1f8233a3-ceec-4bf8-984b-8c8108445ffc"/>
+        <COMPID name="Диаграмма классов — Модель (Entity): помещения и документы" mc="Standard.ClassDiagram" uid="f5ee4bba-ba00-46f9-b695-1d124183f6f6"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

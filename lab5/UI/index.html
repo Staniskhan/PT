@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АИС «Электронный реестр помещений» — портал управления помещениями</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к содержимому</a>
+
+  <!-- ==================== Шапка портала ==================== -->
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="#home" aria-label="АИС «Электронный реестр помещений» — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21V7l8-4 8 4v14"></path>
+            <path d="M9 21v-4h6v4"></path>
+            <path d="M8 10h1M15 10h1M8 14h1M15 14h1"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">АИС «Электронный реестр помещений»</span>
+          <span class="brand-subtitle">Портал управления имуществом</span>
+        </span>
+      </a>
+
+      <div class="header-user">
+        <div class="user-chip">
+          <span class="user-avatar" aria-hidden="true">ИА</span>
+          <span class="user-name">
+            Иванов А. А.
+            <span class="user-role">Администратор</span>
+          </span>
+        </div>
+        <a class="header-logout" href="#login">Выйти</a>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Главное меню">
+      <ul class="main-nav-list container">
+        <li><a class="main-nav-link" href="#home">Главная</a></li>
+        <li><a class="main-nav-link" href="#premises">Помещения</a></li>
+        <li><a class="main-nav-link" href="#documents">Документы</a></li>
+        <li><a class="main-nav-link" href="#reports">Отчёты</a></li>
+        <li><a class="main-nav-link" href="#admin">Пользователи</a></li>
+        <li><a class="main-nav-link nav-login" href="#login">Вход в систему</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== SPA-экраны приложения ==================== -->
+  <main id="app" class="page-main">
+    <div class="container">
+
+      <!-- Экран 1. Главная форма: шапка, меню, пустая рабочая область, подвал -->
+      <section id="home" class="screen" aria-labelledby="home-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Главная страница</p>
+            <h1 id="home-title">Управление помещениями предприятия</h1>
+            <p class="lead">Единое рабочее пространство для ведения реестра помещений, работы с документами и формирования отчётов.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#reports">Сформировать отчёт</a>
+            <a class="btn" href="#premises">Открыть реестр</a>
+          </div>
+        </div>
+
+        <div class="hero">
+          <article class="hero-main">
+            <h2>Реестр помещений и документов предприятия</h2>
+            <p>Система объединяет сведения о подразделениях, корпусах, этажах, типах помещений и их статусах. Директор подписывает документы, администратор вносит данные, руководитель получает отчёты.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#premises">Перейти к помещениям</a>
+              <a class="btn btn-outline-light" href="#documents">Документы</a>
+              <a class="btn btn-outline-light" href="#login">Форма входа</a>
+            </div>
+          </article>
+
+          <div class="hero-side">
+            <div class="stat-grid" aria-label="Краткая сводка по системе">
+              <article class="stat-card">
+                <p class="stat-label">Помещений</p>
+                <p class="stat-value">248</p>
+                <p class="stat-meta">в 6 корпусах</p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Подразделений</p>
+                <p class="stat-value">32</p>
+                <p class="stat-meta">иерархия из 3 уровней</p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">Документов</p>
+                <p class="stat-value">57</p>
+                <p class="stat-meta">12 ожидают внесения</p>
+              </article>
+              <article class="stat-card">
+                <p class="stat-label">В ремонте</p>
+                <p class="stat-value">9</p>
+                <p class="stat-meta">плановый и форс-мажор</p>
+              </article>
+            </div>
+
+            <section class="empty-state" aria-labelledby="workspace-title">
+              <span class="empty-state-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M3 9h18M8 14h8"></path>
+                </svg>
+              </span>
+              <h2 id="workspace-title">Рабочая область пуста</h2>
+              <p>Выберите раздел в верхнем меню или одно из быстрых действий. Содержимое выбранного раздела отобразится на этой странице без перезагрузки.</p>
+              <a class="btn btn-secondary" href="#premises">Выбрать раздел</a>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <!-- Экран 2. Форма авторизации -->
+      <section id="login" class="screen" aria-labelledby="login-title">
+        <div class="card auth-shell">
+          <div class="auth-card">
+            <p class="eyebrow">Идентификация пользователя</p>
+            <h1 id="login-title">Вход в систему</h1>
+            <p class="lead">Введите учётные данные, чтобы открыть главное меню и функции согласно вашей роли.</p>
+
+            <form class="auth-form" action="#home" method="get">
+              <div class="field">
+                <label for="login-name">Логин <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path>
+                  </svg>
+                  <input class="input" id="login-name" name="login" type="text" placeholder="Например, admin" autocomplete="username" required>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="login-password">Пароль <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="5" y="10" width="14" height="10" rx="2"></rect>
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                  </svg>
+                  <input class="input" id="login-password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" required>
+                </div>
+              </div>
+
+              <div class="check-row">
+                <input id="remember" name="remember" type="checkbox">
+                <label for="remember">Запомнить меня на этом компьютере</label>
+              </div>
+
+              <p class="hint-note">Демонстрационный доступ для проверки макета: логин <strong>admin</strong>, пароль <strong>admin123</strong>.</p>
+
+              <div class="form-actions">
+                <button class="btn" type="submit">Войти</button>
+                <a class="btn btn-ghost" href="#home">Отмена</a>
+              </div>
+            </form>
+          </div>
+
+          <aside class="auth-side" aria-label="Справка по входу">
+            <h2>Единая точка входа</h2>
+            <p>После авторизации система открывает главное меню и предоставляет доступ к функциям согласно роли пользователя.</p>
+            <ul>
+              <li>Директор — создание и подписание документов.</li>
+              <li>Администратор — ведение реестра помещений и регистрация документов.</li>
+              <li>Руководитель — просмотр и формирование отчётов.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 3. Реестр помещений: поиск, фильтрация, сортировка, пагинация -->
+      <section id="premises" class="screen" aria-labelledby="premises-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Реестр</p>
+            <h1 id="premises-title">Реестр помещений</h1>
+            <p class="lead">Поиск, фильтрация и просмотр помещений. Для изменения данных откройте карточку помещения или добавьте новую запись.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#reports">Отчёт по помещениям</a>
+            <a class="btn" href="#premise-add">Добавить помещение</a>
+          </div>
+        </div>
+
+        <form class="card toolbar" action="#premises" method="get" aria-label="Поиск и фильтрация помещений">
+          <div class="toolbar-row">
+            <div class="field field-grow">
+              <label for="premise-search">Поиск по номеру, типу или подразделению</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+                <input class="input" id="premise-search" name="q" type="search" placeholder="Например, 14105 или лаборатория">
+              </div>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-building">Корпус</label>
+              <select class="select" id="filter-building" name="building">
+                <option value="">Все корпуса</option>
+                <option value="1">Корпус 1</option>
+                <option value="2">Корпус 2</option>
+                <option value="3">Корпус 3</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-type">Тип помещения</label>
+              <select class="select" id="filter-type" name="type">
+                <option value="">Все типы</option>
+                <option value="lab">Лаборатория</option>
+                <option value="cabinet">Кабинет руководителя</option>
+                <option value="reception">Приёмная руководителя</option>
+                <option value="study">Учебное помещение</option>
+                <option value="workshop">Цех</option>
+                <option value="storage">Склад</option>
+                <option value="canteen">Столовая</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-status">Статус</label>
+              <select class="select" id="filter-status" name="status">
+                <option value="">Любой статус</option>
+                <option value="assigned">Закреплено</option>
+                <option value="repair">В ремонте</option>
+                <option value="free">Свободно</option>
+              </select>
+            </div>
+
+            <div class="toolbar-actions">
+              <button class="btn" type="submit">Найти</button>
+              <a class="btn btn-ghost" href="#premises">Сбросить</a>
+            </div>
+          </div>
+
+          <div class="active-filters" aria-label="Активные фильтры">
+            <span>Активные фильтры:</span>
+            <span class="filter-chip">Корпус 1 <button type="button" aria-label="Убрать фильтр Корпус 1">×</button></span>
+            <span class="filter-chip">Закреплено <button type="button" aria-label="Убрать фильтр Закреплено">×</button></span>
+          </div>
+        </form>
+
+        <div class="result-meta">
+          <p>Найдено <strong>24</strong> помещения, показано <strong>1–6</strong></p>
+          <div class="sort-row" role="group" aria-label="Сортировка результатов">
+            <span class="sort-label">Сортировка:</span>
+            <button class="sort-button is-active" type="button">По номеру <span class="sort-arrow">↑</span></button>
+            <button class="sort-button" type="button">По площади <span class="sort-arrow">↕</span></button>
+            <button class="sort-button" type="button">По типу <span class="sort-arrow">↕</span></button>
+            <button class="sort-button" type="button">По подразделению <span class="sort-arrow">↕</span></button>
+          </div>
+        </div>
+
+        <ul class="record-list">
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 14105">14105</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Лаборатория прикладной информатики</h2>
+                <span class="badge badge-success">Закреплено</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 1, этаж 4</span>
+                <span>Тип: Лаборатория</span>
+                <span>Подразделение: Лаборатория № 5</span>
+                <span>Площадь: 68,0 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 14106">14106</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Лаборатория сетевых технологий</h2>
+                <span class="badge badge-success">Закреплено</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 1, этаж 4</span>
+                <span>Тип: Лаборатория</span>
+                <span>Подразделение: Лаборатория № 5</span>
+                <span>Площадь: 64,5 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 1203">1203</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Кабинет начальника отдела</h2>
+                <span class="badge badge-success">Закреплено</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 1, этаж 2</span>
+                <span>Тип: Кабинет руководителя</span>
+                <span>Подразделение: Отдел информатизации</span>
+                <span>Площадь: 32,0 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 1204">1204</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Приёмная отдела информатизации</h2>
+                <span class="badge badge-success">Закреплено</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 1, этаж 2</span>
+                <span>Тип: Приёмная руководителя</span>
+                <span>Подразделение: Отдел информатизации</span>
+                <span>Площадь: 24,0 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 3109">3109</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Складское помещение</h2>
+                <span class="badge badge-warning">В ремонте</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 3, этаж 1</span>
+                <span>Тип: Склад</span>
+                <span>Подразделение: Медпункт</span>
+                <span>Площадь: 45,0 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Номер помещения 2108">2108</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Учебный класс</h2>
+                <span class="badge badge-neutral">Свободно</span>
+              </div>
+              <div class="record-details">
+                <span>Корпус 2, этаж 1</span>
+                <span>Тип: Учебное помещение</span>
+                <span>Подразделение: не закреплено</span>
+                <span>Площадь: 52,0 м²</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#premise-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-edit">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#premise-delete">Удалить</a>
+            </div>
+          </li>
+        </ul>
+
+        <nav class="pagination" aria-label="Постраничная навигация по реестру помещений">
+          <a class="btn btn-secondary btn-sm" href="#premises" aria-disabled="true">← Назад</a>
+          <div class="pagination-pages">
+            <a class="page-link is-current" href="#premises" aria-current="page">1</a>
+            <a class="page-link" href="#premises">2</a>
+            <a class="page-link" href="#premises">3</a>
+            <a class="page-link" href="#premises">4</a>
+            <a class="page-link" href="#premises" aria-label="Следующая страница">→</a>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#premises">Вперёд →</a>
+        </nav>
+
+        <div class="load-more">
+          <button class="btn btn-secondary" type="button">Загрузить ещё 6 помещений</button>
+          <span class="load-more-note">Кнопка догружает следующую страницу без перехода на новый экран</span>
+        </div>
+      </section>
+
+      <!-- Экран 4. Просмотр помещения -->
+      <section id="premise-view" class="screen" aria-labelledby="premise-view-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Помещения / карточка</p>
+            <h1 id="premise-view-title">Помещение 14105</h1>
+            <p class="lead">Полная информация о помещении, его закреплении и связанных документах.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#premises">← К реестру</a>
+            <a class="btn" href="#premise-edit">Редактировать</a>
+          </div>
+        </div>
+
+        <div class="details-layout">
+          <article class="card detail-card">
+            <div class="detail-heading">
+              <h2>Лаборатория прикладной информатики</h2>
+              <span class="badge badge-success">Закреплено</span>
+            </div>
+            <dl class="details-grid">
+              <div><dt>Полный номер</dt><dd>14105 (корпус 1, этаж 4, каб. 105)</dd></div>
+              <div><dt>Тип помещения</dt><dd>Лаборатория</dd></div>
+              <div><dt>Подразделение</dt><dd>Лаборатория № 5</dd></div>
+              <div><dt>Площадь</dt><dd>68,0 м²</dd></div>
+              <div><dt>Стоимость</dt><dd>184 500 руб.</dd></div>
+              <div><dt>Статус</dt><dd>Закреплено</dd></div>
+            </dl>
+            <div class="detail-actions">
+              <a class="btn btn-secondary" href="#premise-edit">Изменить данные</a>
+              <a class="btn btn-ghost" href="#premise-delete">Удалить помещение</a>
+            </div>
+          </article>
+
+          <aside class="card aside-panel" aria-label="История помещения">
+            <h2>История изменений</h2>
+            <p>Документы и действия, которые изменяли закрепление помещения.</p>
+            <div class="history-list">
+              <article class="history-item">
+                <strong>Приказ № 12-2026 «О закреплении»</strong>
+                <span>Закреплено за Лабораторией № 5</span>
+                <time datetime="2026-09-01">01.09.2026</time>
+              </article>
+              <article class="history-item">
+                <strong>Распоряжение № 4-2025 «О ремонте»</strong>
+                <span>Плановый ремонт завершён</span>
+                <time datetime="2025-07-15">15.07.2025</time>
+              </article>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 5. Добавление помещения -->
+      <section id="premise-add" class="screen" aria-labelledby="premise-add-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Помещения / добавление</p>
+            <h1 id="premise-add-title">Добавить помещение</h1>
+            <p class="lead">Заполните обязательные поля. После сохранения запись появится в реестре помещений.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#premises">← К реестру</a>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form class="card form-card" action="#premises" method="get">
+            <fieldset class="form-section">
+              <legend class="form-section-title">Расположение помещения</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="add-building">Код корпуса <span class="required">*</span></label>
+                  <input class="input" id="add-building" name="building" type="number" min="1" max="99" placeholder="1–2 цифры" required>
+                </div>
+                <div class="field">
+                  <label for="add-floor">Код этажа <span class="required">*</span></label>
+                  <input class="input" id="add-floor" name="floor" type="number" min="1" max="99" placeholder="1–2 цифры" required>
+                </div>
+                <div class="field">
+                  <label for="add-room">Номер на этаже <span class="required">*</span></label>
+                  <input class="input" id="add-room" name="room" type="number" min="1" max="999" placeholder="1–3 цифры" required>
+                </div>
+                <div class="field">
+                  <label for="add-type">Тип помещения <span class="required">*</span></label>
+                  <select class="select" id="add-type" name="type" required>
+                    <option value="">Выберите тип</option>
+                    <option>Лаборатория</option>
+                    <option>Кабинет руководителя</option>
+                    <option>Приёмная руководителя</option>
+                    <option>Учебное помещение</option>
+                    <option>Цех</option>
+                    <option>Склад</option>
+                    <option>Столовая</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title">Характеристики и закрепление</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="add-area">Площадь, м² <span class="required">*</span></label>
+                  <input class="input" id="add-area" name="area" type="number" step="0.1" min="0" placeholder="Например, 68.5" required>
+                </div>
+                <div class="field">
+                  <label for="add-cost">Стоимость, руб.</label>
+                  <input class="input" id="add-cost" name="cost" type="number" step="0.01" min="0" placeholder="Например, 184500">
+                </div>
+                <div class="field">
+                  <label for="add-department">Подразделение</label>
+                  <select class="select" id="add-department" name="department">
+                    <option value="">Не закреплено</option>
+                    <option>Лаборатория № 5</option>
+                    <option>Отдел информатизации</option>
+                    <option>Медпункт</option>
+                    <option>Административно-хозяйственный отдел</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="add-status">Статус <span class="required">*</span></label>
+                  <select class="select" id="add-status" name="status" required>
+                    <option>Закреплено</option>
+                    <option>Свободно</option>
+                    <option>В ремонте</option>
+                  </select>
+                </div>
+                <div class="field field-full">
+                  <label for="add-note">Примечание</label>
+                  <textarea class="textarea" id="add-note" name="note" placeholder="Дополнительные сведения о помещении"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="hint-note">Кнопка «Сохранить» добавляет запись в список выше (в реестр помещений). После сохранения откроется карточка помещения.</p>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Сохранить</button>
+              <a class="btn btn-ghost" href="#premises">Отмена</a>
+            </div>
+          </form>
+
+          <aside class="card aside-panel" aria-label="Подсказка по заполнению">
+            <h2>Подсказка</h2>
+            <p>Полный номер помещения формируется автоматически из трёх частей: кода корпуса, кода этажа и номера на этаже.</p>
+            <ul class="aside-list">
+              <li>Код корпуса — от 1 до 99.</li>
+              <li>Код этажа — от 1 до 99.</li>
+              <li>Номер на этаже — от 1 до 999.</li>
+              <li>Номер должен быть уникальным в пределах корпуса и этажа.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 6. Редактирование помещения -->
+      <section id="premise-edit" class="screen" aria-labelledby="premise-edit-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Помещения / редактирование</p>
+            <h1 id="premise-edit-title">Изменение помещения 14105</h1>
+            <p class="lead">Измените данные и сохраните изменения. Кнопка «Удалить» открывает форму подтверждения удаления.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#premise-view">← К карточке</a>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form class="card form-card" action="#premise-view" method="get">
+            <fieldset class="form-section">
+              <legend class="form-section-title">Расположение помещения</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="edit-building">Код корпуса <span class="required">*</span></label>
+                  <input class="input" id="edit-building" name="building" type="number" value="1" required>
+                </div>
+                <div class="field">
+                  <label for="edit-floor">Код этажа <span class="required">*</span></label>
+                  <input class="input" id="edit-floor" name="floor" type="number" value="4" required>
+                </div>
+                <div class="field">
+                  <label for="edit-room">Номер на этаже <span class="required">*</span></label>
+                  <input class="input" id="edit-room" name="room" type="number" value="105" required>
+                </div>
+                <div class="field">
+                  <label for="edit-type">Тип помещения <span class="required">*</span></label>
+                  <select class="select" id="edit-type" name="type" required>
+                    <option selected>Лаборатория</option>
+                    <option>Кабинет руководителя</option>
+                    <option>Приёмная руководителя</option>
+                    <option>Учебное помещение</option>
+                    <option>Цех</option>
+                    <option>Склад</option>
+                    <option>Столовая</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title">Характеристики и закрепление</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="edit-area">Площадь, м² <span class="required">*</span></label>
+                  <input class="input" id="edit-area" name="area" type="number" step="0.1" value="68.0" required>
+                </div>
+                <div class="field">
+                  <label for="edit-cost">Стоимость, руб.</label>
+                  <input class="input" id="edit-cost" name="cost" type="number" step="0.01" value="184500">
+                </div>
+                <div class="field">
+                  <label for="edit-department">Подразделение</label>
+                  <select class="select" id="edit-department" name="department">
+                    <option selected>Лаборатория № 5</option>
+                    <option>Отдел информатизации</option>
+                    <option>Медпункт</option>
+                    <option>Не закреплено</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="edit-status">Статус <span class="required">*</span></label>
+                  <select class="select" id="edit-status" name="status" required>
+                    <option selected>Закреплено</option>
+                    <option>Свободно</option>
+                    <option>В ремонте</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Сохранить изменения</button>
+              <a class="btn btn-ghost" href="#premise-view">Отмена</a>
+              <a class="btn btn-danger form-actions-right" href="#premise-delete">Удалить помещение</a>
+            </div>
+          </form>
+
+          <aside class="card aside-panel" aria-label="Сведения об изменениях">
+            <h2>Изменение данных</h2>
+            <p>Последнее изменение: 16.12.2026, администратор Иванов А. А.</p>
+            <ul class="aside-list">
+              <li>Изменение номера проверяется на уникальность.</li>
+              <li>История изменений сохраняется в карточке помещения.</li>
+              <li>Удаление выполняется только после подтверждения.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 7. Удаление помещения (форма подтверждения) -->
+      <section id="premise-delete" class="screen" aria-labelledby="premise-delete-title">
+        <article class="card danger-panel">
+          <span class="message-code" aria-hidden="true">!</span>
+          <h1 id="premise-delete-title">Удалить помещение 14105?</h1>
+          <p>Действие нельзя отменить. Запись будет удалена из реестра, а связанные документы останутся в архиве.</p>
+          <div class="danger-summary">
+            <strong>Лаборатория прикладной информатики</strong>
+            <span>Корпус 1, этаж 4, помещение 14105 · Лаборатория № 5 · 68,0 м²</span>
+          </div>
+          <div class="message-actions">
+            <button class="btn btn-danger" type="button">Удалить</button>
+            <a class="btn btn-secondary" href="#premise-view">Отмена</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Экран 8. Документы: поиск и просмотр списка -->
+      <section id="documents" class="screen" aria-labelledby="documents-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Документы</p>
+            <h1 id="documents-title">Документы об изменении закрепления помещений</h1>
+            <p class="lead">Приказы и распоряжения директора предприятия: создание, подписание, внесение в систему и просмотр.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn" href="#document-form">Создать документ</a>
+          </div>
+        </div>
+
+        <form class="card toolbar" action="#documents" method="get" aria-label="Поиск и фильтрация документов">
+          <div class="toolbar-row">
+            <div class="field field-grow">
+              <label for="doc-search">Поиск по номеру или названию документа</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+                <input class="input" id="doc-search" name="q" type="search" placeholder="Например, 12-2026 или закреплении">
+              </div>
+            </div>
+            <div class="field field-compact">
+              <label for="doc-type">Тип документа</label>
+              <select class="select" id="doc-type" name="type">
+                <option value="">Все типы</option>
+                <option>Приказ</option>
+                <option>Распоряжение</option>
+              </select>
+            </div>
+            <div class="field field-compact">
+              <label for="doc-status">Статус</label>
+              <select class="select" id="doc-status" name="status">
+                <option value="">Любой статус</option>
+                <option>Подписан</option>
+                <option>Внесён</option>
+                <option>Черновик</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn" type="submit">Найти</button>
+              <a class="btn btn-ghost" href="#documents">Сбросить</a>
+            </div>
+          </div>
+          <div class="sort-row" role="group" aria-label="Сортировка документов">
+            <span class="sort-label">Сортировка:</span>
+            <button class="sort-button is-active" type="button">По дате <span class="sort-arrow">↓</span></button>
+            <button class="sort-button" type="button">По номеру <span class="sort-arrow">↕</span></button>
+            <button class="sort-button" type="button">По статусу <span class="sort-arrow">↕</span></button>
+          </div>
+        </form>
+
+        <div class="result-meta">
+          <p>Найдено <strong>12</strong> документов, показано <strong>1–4</strong></p>
+        </div>
+
+        <ul class="record-list">
+          <li class="record-card">
+            <span class="record-number record-number--document">№ 12-2026</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Приказ «О закреплении помещений»</h2>
+                <span class="badge badge-success">Внесён</span>
+              </div>
+              <div class="record-details">
+                <span>Дата: 01.09.2026</span>
+                <span>Позиций: 2</span>
+                <span>Подписал: директор Петров В. И.</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#document-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#document-form">Изменить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number record-number--document">№ 18-2026</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Распоряжение «О передаче помещений»</h2>
+                <span class="badge badge-info">Подписан</span>
+              </div>
+              <div class="record-details">
+                <span>Дата: 20.10.2026</span>
+                <span>Позиций: 1</span>
+                <span>Ожидает внесения администратором</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#document-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#document-form">Внести в систему</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number record-number--document">№ 21-2026</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Приказ «О плановом ремонте»</h2>
+                <span class="badge badge-warning">Черновик</span>
+              </div>
+              <div class="record-details">
+                <span>Дата: 12.11.2026</span>
+                <span>Позиций: 3</span>
+                <span>Автор: директор Петров В. И.</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#document-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#document-form">Редактировать</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number record-number--document">№ 07-2026</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Приказ «О покупке помещения»</h2>
+                <span class="badge badge-success">Внесён</span>
+              </div>
+              <div class="record-details">
+                <span>Дата: 15.05.2026</span>
+                <span>Позиций: 1</span>
+                <span>Подписал: директор Петров В. И.</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-secondary btn-sm" href="#document-view">Просмотр</a>
+              <a class="btn btn-ghost btn-sm" href="#document-form">Изменить</a>
+            </div>
+          </li>
+        </ul>
+
+        <nav class="pagination" aria-label="Постраничная навигация по документам">
+          <a class="btn btn-secondary btn-sm" href="#documents" aria-disabled="true">← Назад</a>
+          <div class="pagination-pages">
+            <a class="page-link is-current" href="#documents" aria-current="page">1</a>
+            <a class="page-link" href="#documents">2</a>
+            <a class="page-link" href="#documents">3</a>
+            <a class="page-link" href="#documents" aria-label="Следующая страница">→</a>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#documents">Вперёд →</a>
+        </nav>
+      </section>
+
+      <!-- Экран 9. Просмотр документа -->
+      <section id="document-view" class="screen" aria-labelledby="document-view-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Документы / карточка</p>
+            <h1 id="document-view-title">Приказ № 12-2026 «О закреплении помещений»</h1>
+            <p class="lead">Статус: внесён. Документ подписан директором и зарегистрирован администратором.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#documents">← К списку документов</a>
+            <a class="btn" href="#document-form">Редактировать</a>
+          </div>
+        </div>
+
+        <div class="details-layout">
+          <article class="card detail-card">
+            <div class="detail-heading">
+              <h2>Сведения о документе</h2>
+              <span class="badge badge-success">Внесён</span>
+            </div>
+            <dl class="details-grid">
+              <div><dt>Тип документа</dt><dd>Приказ</dd></div>
+              <div><dt>Номер</dt><dd>12-2026</dd></div>
+              <div><dt>Дата документа</dt><dd>01.09.2026</dd></div>
+              <div><dt>Директор</dt><dd>Петров В. И.</dd></div>
+              <div><dt>Внёс в систему</dt><dd>Администратор Иванов А. А.</dd></div>
+              <div><dt>Код подписи</dt><dd>Подтверждён</dd></div>
+            </dl>
+
+            <h2 class="form-section-title mt-18">Позиции документа</h2>
+            <ol class="positions-list">
+              <li class="position-item">
+                <span class="position-number">1</span>
+                <div>
+                  <strong>Закрепить помещение 14105 за Лабораторией № 5</strong>
+                  <div class="position-meta">Действие: закрепить · Дата действия: 01.09.2026</div>
+                </div>
+                <span class="badge badge-success">Выполнено</span>
+              </li>
+              <li class="position-item">
+                <span class="position-number">2</span>
+                <div>
+                  <strong>Закрепить помещение 14106 за Лабораторией № 5</strong>
+                  <div class="position-meta">Действие: закрепить · Дата действия: 01.09.2026</div>
+                </div>
+                <span class="badge badge-success">Выполнено</span>
+              </li>
+            </ol>
+          </article>
+
+          <aside class="card aside-panel">
+            <h2>Действия с документом</h2>
+            <p>Документ внесён в систему, поэтому изменения доступны администратору.</p>
+            <div class="detail-actions">
+              <a class="btn btn-secondary btn-sm" href="#document-form">Редактировать</a>
+              <button class="btn btn-ghost btn-sm" type="button">Печать</button>
+              <a class="btn btn-ghost btn-sm" href="#error">Оспорить документ</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 10. Форма создания / редактирования документа -->
+      <section id="document-form" class="screen" aria-labelledby="document-form-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Документы / форма</p>
+            <h1 id="document-form-title">Создание документа на изменение закрепления</h1>
+            <p class="lead">Выберите тип документа, заполните реквизиты и добавьте позиции. Неочевидное действие: кнопка «Добавить позицию» добавляет строку в список позиций выше.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#documents">← К списку документов</a>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form class="card form-card" action="#document-view" method="get">
+            <fieldset class="form-section">
+              <legend class="form-section-title">Реквизиты документа</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="doc-form-type">Тип документа <span class="required">*</span></label>
+                  <select class="select" id="doc-form-type" name="doc-type" required>
+                    <option>Приказ</option>
+                    <option>Распоряжение</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="doc-form-number">Номер документа <span class="required">*</span></label>
+                  <input class="input" id="doc-form-number" name="number" type="text" placeholder="Например, 24-2026" required>
+                </div>
+                <div class="field">
+                  <label for="doc-form-date">Дата документа <span class="required">*</span></label>
+                  <input class="input" id="doc-form-date" name="date" type="date" value="2026-12-16" required>
+                </div>
+                <div class="field">
+                  <label for="doc-form-title">Название документа <span class="required">*</span></label>
+                  <input class="input" id="doc-form-title" name="title" type="text" placeholder="О закреплении помещений" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title">Позиции документа</legend>
+              <ol class="positions-list">
+                <li class="position-item">
+                  <span class="position-number">1</span>
+                  <div>
+                    <strong>Закрепить помещение 14105 за Лабораторией № 5</strong>
+                    <div class="position-meta">Закрепить · 16.12.2026</div>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button">Убрать</button>
+                </li>
+              </ol>
+
+              <div class="form-grid mt-16">
+                <div class="field">
+                  <label for="position-action">Действие <span class="required">*</span></label>
+                  <select class="select" id="position-action" name="action">
+                    <option>Закрепить</option>
+                    <option>Передать</option>
+                    <option>Купить</option>
+                    <option>Построить</option>
+                    <option>Ремонт</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="position-date">Дата действия <span class="required">*</span></label>
+                  <input class="input" id="position-date" name="action-date" type="date" value="2026-12-16">
+                </div>
+                <div class="field">
+                  <label for="position-department">Подразделение <span class="required">*</span></label>
+                  <select class="select" id="position-department" name="position-department">
+                    <option>Лаборатория № 5</option>
+                    <option>Отдел информатизации</option>
+                    <option>Медпункт</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="position-room">Помещение <span class="required">*</span></label>
+                  <input class="input" id="position-room" name="room" type="text" placeholder="Например, 14105" value="14105">
+                </div>
+                <div class="field">
+                  <label for="position-source-department">Предыдущее подразделение</label>
+                  <select class="select" id="position-source-department" name="source-department">
+                    <option>Не указано</option>
+                    <option>Лаборатория № 5</option>
+                    <option>Отдел информатизации</option>
+                    <option>Медпункт</option>
+                  </select>
+                  <span class="field-hint">Указывается при передаче помещения из другого подразделения</span>
+                </div>
+                <div class="field">
+                  <label for="position-repair-type">Вид ремонта</label>
+                  <select class="select" id="position-repair-type" name="repair-type">
+                    <option>Не указано</option>
+                    <option>Плановый</option>
+                    <option>Форс-мажор</option>
+                  </select>
+                  <span class="field-hint">Заполняется для действия «Ремонт»</span>
+                </div>
+                <div class="field field-full">
+                  <p class="hint">Кнопка «Добавить позицию» добавляет новую строку в список позиций документа, расположенный выше.</p>
+                </div>
+              </div>
+
+              <div class="form-actions form-actions-tight">
+                <button class="btn btn-secondary" type="button">Добавить позицию</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title">Подписание и внесение</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="sign-code">Код электронной подписи директора</label>
+                  <input class="input" id="sign-code" name="sign-code" type="password" placeholder="Введите код подписи">
+                  <span class="field-hint">Код вводит директор предприятия. Без кода документ можно сохранить только как черновик.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button">Сохранить черновик</button>
+              <button class="btn" type="button">Подписать и внести</button>
+              <a class="btn btn-ghost" href="#documents">Отмена</a>
+            </div>
+          </form>
+
+          <aside class="card aside-panel" aria-label="Порядок работы с документом">
+            <h2>Порядок действий</h2>
+            <ol class="aside-list aside-list-numbered">
+              <li>Директор выбирает тип документа и заполняет позиции.</li>
+              <li>Система проверяет обязательные поля и уникальность номера.</li>
+              <li>Директор вводит код электронной подписи.</li>
+              <li>Администратор регистрирует подписанный документ в системе.</li>
+            </ol>
+            <p class="hint-note mt-14">Неочевидная связь: кнопка «Подписать и внести» при успешной проверке открывает карточку документа, а при ошибке — форму ошибки.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 11. Отчёты -->
+      <section id="reports" class="screen" aria-labelledby="reports-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Отчёты</p>
+            <h1 id="reports-title">Отчёты для руководителя</h1>
+            <p class="lead">Формирование трёх отчётов: помещения на дату, иерархия подразделений и динамика площадей.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#home">На главную</a>
+          </div>
+        </div>
+
+        <div class="report-grid">
+          <article class="card report-card">
+            <h2>Помещения на дату</h2>
+            <p>Список подразделений и занимаемых ими помещений на указанную дату.</p>
+            <div class="field">
+              <label for="report-date">Дата отчёта</label>
+              <input class="input" id="report-date" name="report-date" type="date" value="2026-12-16">
+            </div>
+            <button class="btn" type="button">Сформировать отчёт</button>
+          </article>
+
+          <article class="card report-card">
+            <h2>Иерархия подразделений</h2>
+            <p>Дерево подчинения подразделений предприятия с закреплёнными помещениями.</p>
+            <div class="field">
+              <label for="report-level">Глубина отображения</label>
+              <select class="select" id="report-level" name="report-level">
+                <option>Все уровни</option>
+                <option>До 2 уровня</option>
+                <option>До 3 уровня</option>
+              </select>
+            </div>
+            <button class="btn" type="button">Сформировать отчёт</button>
+          </article>
+
+          <article class="card report-card">
+            <h2>Динамика площадей</h2>
+            <p>Изменение суммарной площади помещений подразделения по годам за период.</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="report-year-from">Год начала</label>
+                <input class="input" id="report-year-from" name="year-from" type="number" value="2022" min="2000" max="2030">
+              </div>
+              <div class="field">
+                <label for="report-year-to">Год окончания</label>
+                <input class="input" id="report-year-to" name="year-to" type="number" value="2026" min="2000" max="2030">
+              </div>
+            </div>
+            <div class="field">
+              <label for="report-department">Подразделение</label>
+              <select class="select" id="report-department" name="report-department">
+                <option>Лаборатория № 5</option>
+                <option>Отдел информатизации</option>
+                <option>Медпункт</option>
+              </select>
+            </div>
+            <button class="btn" type="button">Сформировать отчёт</button>
+          </article>
+        </div>
+
+        <article class="card report-result" aria-labelledby="report-result-title">
+          <div class="report-head">
+            <div>
+              <h2 id="report-result-title">Пример результата: «Помещения на дату» на 16.12.2026</h2>
+              <p class="section-subtitle">Сформировано системой автоматически</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" type="button">Сохранить</button>
+              <button class="btn btn-secondary btn-sm" type="button">Печать</button>
+            </div>
+          </div>
+
+          <div class="details-layout">
+            <div>
+              <ul class="tree-list">
+                <li class="tree-item"><span class="badge badge-info">Подразделение</span> <strong>Управление делами</strong> — помещение 1201 (Кабинет руководителя), 1202 (Приёмная)</li>
+                <li class="tree-item"><span class="badge badge-info">Подразделение</span> <strong>Отдел информатизации</strong> — помещение 1203 (Кабинет руководителя), 1204 (Приёмная)</li>
+                <li class="tree-item"><span class="badge badge-info">Подразделение</span> <strong>Лаборатория № 5</strong> — помещение 14105, 14106 (Лаборатория)</li>
+                <li class="tree-item"><span class="badge badge-warning">В ремонте</span> <strong>Медпункт</strong> — помещение 3109 (Склад)</li>
+              </ul>
+            </div>
+            <div>
+              <p class="section-subtitle mb-8">Динамика площадей, м² (пример)</p>
+              <div class="bar-chart" role="img" aria-label="Столбчатая диаграмма динамики площадей по годам: 2022 — 120, 2023 — 145, 2024 — 180, 2025 — 210, 2026 — 248">
+                <div class="bar-column"><span class="bar-value">120</span><span class="bar bar-48"></span><span>2022</span></div>
+                <div class="bar-column"><span class="bar-value">145</span><span class="bar bar-58"></span><span>2023</span></div>
+                <div class="bar-column"><span class="bar-value">180</span><span class="bar bar-72"></span><span>2024</span></div>
+                <div class="bar-column"><span class="bar-value">210</span><span class="bar bar-84"></span><span>2025</span></div>
+                <div class="bar-column"><span class="bar-value">248</span><span class="bar bar-94"></span><span>2026</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card report-result mt-16" aria-labelledby="report-tree-title">
+          <div class="report-head">
+            <div>
+              <h2 id="report-tree-title">Пример результата: «Иерархия подразделений»</h2>
+              <p class="section-subtitle">Дерево подчинения подразделений предприятия</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-secondary btn-sm" type="button">Сохранить</button>
+              <button class="btn btn-secondary btn-sm" type="button">Печать</button>
+            </div>
+          </div>
+          <ul class="tree-list">
+            <li class="tree-item"><strong>Предприятие (головное подразделение)</strong></li>
+            <li class="tree-item tree-item--level-2"><span class="tree-branch">├─</span> <strong>Управление делами</strong> — помещение 1201 (Кабинет руководителя), 1202 (Приёмная руководителя)</li>
+            <li class="tree-item tree-item--level-2"><span class="tree-branch">├─</span> <strong>Отдел информатизации</strong> — помещение 1203 (Кабинет руководителя), 1204 (Приёмная руководителя)</li>
+            <li class="tree-item tree-item--level-3"><span class="tree-branch">└─</span> Сектор сопровождения АИС — помещение 1206 (Учебное помещение)</li>
+            <li class="tree-item tree-item--level-2"><span class="tree-branch">└─</span> <strong>Лаборатория № 5</strong> — помещение 14105, 14106 (Лаборатория)</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Экран 12. Форма администратора: пользователи -->
+      <section id="admin" class="screen" aria-labelledby="admin-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Администрирование</p>
+            <h1 id="admin-title">Пользователи системы</h1>
+            <p class="lead">Форма администратора: добавление, редактирование и удаление учётных записей.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn" href="#user-form">Добавить пользователя</a>
+          </div>
+        </div>
+
+        <div class="card toolbar">
+          <div class="toolbar-row">
+            <div class="field field-grow">
+              <label for="user-search">Поиск по ФИО или логину</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+                <input class="input" id="user-search" type="search" placeholder="Например, Петров или director">
+              </div>
+            </div>
+            <div class="field field-compact">
+              <label for="user-role">Роль</label>
+              <select class="select" id="user-role">
+                <option>Все роли</option>
+                <option>Директор</option>
+                <option>Администратор</option>
+                <option>Руководитель</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn" type="button">Найти</button>
+              <button class="btn btn-ghost" type="button">Сбросить</button>
+            </div>
+          </div>
+          <div class="sort-row" role="group" aria-label="Сортировка пользователей">
+            <span class="sort-label">Сортировка:</span>
+            <button class="sort-button is-active" type="button">По ФИО <span class="sort-arrow">↑</span></button>
+            <button class="sort-button" type="button">По роли <span class="sort-arrow">↕</span></button>
+            <button class="sort-button" type="button">По логину <span class="sort-arrow">↕</span></button>
+          </div>
+        </div>
+
+        <ul class="record-list">
+          <li class="record-card">
+            <span class="record-number" aria-label="Аватар пользователя">ПВ</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Петров Виктор Иванович</h2>
+                <span class="badge badge-info">Директор</span>
+              </div>
+              <div class="record-details">
+                <span>Логин: director</span>
+                <span>Статус: активен</span>
+                <span>Последний вход: 16.12.2026</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-ghost btn-sm" href="#user-form">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#user-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Аватар пользователя">ИА</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Иванов Алексей Андреевич</h2>
+                <span class="badge badge-info">Администратор</span>
+              </div>
+              <div class="record-details">
+                <span>Логин: admin</span>
+                <span>Статус: активен</span>
+                <span>Последний вход: 16.12.2026</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-ghost btn-sm" href="#user-form">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#user-delete">Удалить</a>
+            </div>
+          </li>
+
+          <li class="record-card">
+            <span class="record-number" aria-label="Аватар пользователя">СК</span>
+            <div>
+              <div class="record-headline">
+                <h2 class="record-title">Сидорова Ксения Олеговна</h2>
+                <span class="badge badge-info">Руководитель</span>
+              </div>
+              <div class="record-details">
+                <span>Логин: manager</span>
+                <span>Статус: активен</span>
+                <span>Последний вход: 15.12.2026</span>
+              </div>
+            </div>
+            <div class="record-actions">
+              <a class="btn btn-ghost btn-sm" href="#user-form">Изменить</a>
+              <a class="btn btn-ghost btn-sm" href="#user-delete">Удалить</a>
+            </div>
+          </li>
+        </ul>
+
+        <nav class="pagination" aria-label="Постраничная навигация по пользователям">
+          <a class="btn btn-secondary btn-sm" href="#admin" aria-disabled="true">← Назад</a>
+          <div class="pagination-pages">
+            <a class="page-link is-current" href="#admin" aria-current="page">1</a>
+            <a class="page-link" href="#admin">2</a>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="#admin">Вперёд →</a>
+        </nav>
+      </section>
+
+      <!-- Экран 13. Форма добавления / редактирования пользователя -->
+      <section id="user-form" class="screen" aria-labelledby="user-form-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Администрирование / пользователь</p>
+            <h1 id="user-form-title">Добавление / редактирование пользователя</h1>
+            <p class="lead">Учётная запись определяет логин, пароль и роль пользователя в системе.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="#admin">← К списку пользователей</a>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form class="card form-card" action="#admin" method="get">
+            <fieldset class="form-section">
+              <legend class="form-section-title">Данные пользователя</legend>
+              <div class="form-grid">
+                <div class="field field-full">
+                  <label for="user-fio">ФИО <span class="required">*</span></label>
+                  <input class="input" id="user-fio" name="fio" type="text" placeholder="Например, Петров Виктор Иванович" required>
+                </div>
+                <div class="field">
+                  <label for="user-login">Логин <span class="required">*</span></label>
+                  <input class="input" id="user-login" name="login" type="text" placeholder="director" required>
+                </div>
+                <div class="field">
+                  <label for="user-password">Пароль <span class="required">*</span></label>
+                  <input class="input" id="user-password" name="password" type="password" placeholder="Минимум 8 символов" required>
+                </div>
+                <div class="field">
+                  <label for="user-form-role">Роль <span class="required">*</span></label>
+                  <select class="select" id="user-form-role" name="role" required>
+                    <option>Директор</option>
+                    <option>Администратор</option>
+                    <option>Руководитель</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="user-state">Статус</label>
+                  <select class="select" id="user-state" name="state">
+                    <option>Активен</option>
+                    <option>Заблокирован</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="hint-note">Кнопка «Сохранить» добавляет пользователя в список пользователей и закрывает форму.</p>
+
+            <div class="form-actions">
+              <button class="btn" type="submit">Сохранить</button>
+              <a class="btn btn-ghost" href="#admin">Отмена</a>
+            </div>
+          </form>
+
+          <aside class="card aside-panel">
+            <h2>Права ролей</h2>
+            <ul class="aside-list">
+              <li>Директор — создание и подписание документов.</li>
+              <li>Администратор — изменение данных и регистрация документов.</li>
+              <li>Руководитель — только просмотр и формирование отчётов.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 14. Подтверждение удаления пользователя -->
+      <section id="user-delete" class="screen" aria-labelledby="user-delete-title">
+        <article class="card danger-panel">
+          <span class="message-code" aria-hidden="true">!</span>
+          <h1 id="user-delete-title">Удалить учётную запись пользователя?</h1>
+          <p>Пользователь потеряет доступ к системе. История его действий сохранится в журнале.</p>
+          <div class="danger-summary">
+            <strong>Сидорова Ксения Олеговна</strong>
+            <span>Роль: Руководитель · Логин: manager</span>
+          </div>
+          <div class="message-actions">
+            <button class="btn btn-danger" type="button">Удалить</button>
+            <a class="btn btn-secondary" href="#admin">Отмена</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Экран 15. Форма ошибки -->
+      <section id="error" class="screen" aria-labelledby="error-title">
+        <article class="card message-shell">
+          <span class="message-code" aria-hidden="true">403</span>
+          <h1 id="error-title">Недостаточно прав для выполнения операции</h1>
+          <p>Раздел «Пользователи» и удаление записей доступны только администратору системы. Текущая роль не позволяет выполнить запрошенное действие.</p>
+          <div class="message-actions">
+            <a class="btn" href="#login">Войти под другой ролью</a>
+            <a class="btn btn-secondary" href="#home">На главную</a>
+            <a class="btn btn-ghost" href="#documents">Повторить</a>
+          </div>
+        </article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== Подвал портала ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p class="footer-brand">АИС «Электронный реестр помещений»</p>
+        <p>Учебный статический прототип портала управления помещениями предприятия. Разметка HTML5 и стили CSS без использования табличной вёрстки и сторонних библиотек.</p>
+      </div>
+      <div>
+        <p class="footer-title">Разделы</p>
+        <ul class="footer-links">
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#premises">Реестр помещений</a></li>
+          <li><a href="#documents">Документы</a></li>
+          <li><a href="#reports">Отчёты</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Поддержка</p>
+        <ul class="footer-links">
+          <li><a href="#login">Вход в систему</a></li>
+          <li><a href="#admin">Администрирование</a></li>
+          <li><a href="#error">Сообщить об ошибке</a></li>
+          <li>Техподдержка: support@enterprise.by</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 АИС «Электронный реестр помещений»</span>
+      <span>Лабораторная работа №5 · HTML + CSS · SPA</span>
+    </div>
+  </footer>
+</body>
+</html>

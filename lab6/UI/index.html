@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АИС «Электронный реестр помещений» — JavaScript + DOM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к содержимому</a>
+
+  <!-- ==================== Шапка портала ==================== -->
+  <header class="site-header">
+    <div class="container header-top">
+      <a class="brand" href="#registry-screen" aria-label="АИС «Электронный реестр помещений» — к реестру">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21V7l8-4 8 4v14"></path>
+            <path d="M9 21v-4h6v4"></path>
+            <path d="M8 10h1M15 10h1M8 14h1M15 14h1"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">АИС «Электронный реестр помещений»</span>
+          <span class="brand-subtitle">Лабораторная работа №6 · JavaScript + DOM</span>
+        </span>
+      </a>
+
+      <div class="header-user">
+        <div class="user-chip">
+          <span class="user-avatar" id="user-avatar" aria-hidden="true">?</span>
+          <span class="user-name">
+            <span id="user-name">Гость</span>
+            <span class="user-role" id="user-role">Только просмотр</span>
+          </span>
+        </div>
+        <button class="header-logout" id="logout-btn" type="button">Выйти</button>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Главное меню">
+      <ul class="main-nav-list container">
+        <li><a class="main-nav-link" href="#registry-screen">Помещения</a></li>
+        <li><a class="main-nav-link" href="#stat-grid">Сводка</a></li>
+        <li><a class="main-nav-link" href="#filter-form">Поиск и фильтры</a></li>
+        <li><a class="main-nav-link" href="#premises-list">Список</a></li>
+        <li><a class="main-nav-link" href="#site-footer">Контакты</a></li>
+        <li><a class="main-nav-link nav-login" href="#console-help">PremisesApp</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ==================== Основная область ==================== -->
+  <main id="app" class="page-main">
+    <div class="container">
+
+      <!-- Экран 1. Реестр помещений: данные выводятся JavaScript из коллекции -->
+      <section id="registry-screen" class="screen" aria-labelledby="premises-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Реестр помещений · вариант 13</p>
+            <h1 id="premises-title">Электронный реестр помещений</h1>
+            <p class="lead">Данные в разметке отсутствуют: карточки помещений формируются JavaScript из массива объектов ObjInf класса <strong>PremiseCollection</strong> и отображаются через класс <strong>PremisesView</strong>.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn" type="button" data-edit-only>Добавить помещение</button>
+          </div>
+        </div>
+
+        <p class="message-area" id="message-area" role="status" aria-live="polite" hidden></p>
+
+        <div class="stats-row">
+          <div class="stat-grid" id="stat-grid" aria-label="Сводка по коллекции помещений">
+            <article class="stat-card">
+              <p class="stat-label">Всего помещений</p>
+              <p class="stat-value" id="stat-total">0</p>
+              <p class="stat-meta">объектов ObjInf в коллекции</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Закреплено</p>
+              <p class="stat-value" id="stat-assigned">0</p>
+              <p class="stat-meta">за подразделениями</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Свободно</p>
+              <p class="stat-value" id="stat-free">0</p>
+              <p class="stat-meta">можно закрепить</p>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">В ремонте</p>
+              <p class="stat-value" id="stat-repair">0</p>
+              <p class="stat-meta">плановый и форс-мажор</p>
+            </article>
+          </div>
+        </div>
+        <p class="section-subtitle mb-8" id="stat-note">Объектов в коллекции: 0</p>
+
+        <form class="card toolbar" id="filter-form" aria-label="Поиск, фильтрация и сортировка помещений">
+          <div class="toolbar-row">
+            <div class="field field-grow">
+              <label for="filter-search">Поиск по описанию, номеру, типу или подразделению</label>
+              <div class="input-icon-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-4-4"></path>
+                </svg>
+                <input class="input" id="filter-search" name="search" type="search" placeholder="Например, лаборатория или 14105">
+              </div>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-building">Корпус</label>
+              <select class="select" id="filter-building" name="building">
+                <option value="">Все корпуса</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-type">Тип помещения</label>
+              <select class="select" id="filter-type" name="type">
+                <option value="">Все типы</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-status">Статус</label>
+              <select class="select" id="filter-status" name="status">
+                <option value="">Любой статус</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-department">Подразделение</label>
+              <select class="select" id="filter-department" name="department">
+                <option value="">Все подразделения</option>
+              </select>
+            </div>
+
+            <div class="field field-compact">
+              <label for="filter-author">Автор</label>
+              <select class="select" id="filter-author" name="author">
+                <option value="">Все авторы</option>
+              </select>
+            </div>
+
+            <div class="toolbar-actions">
+              <button class="btn" type="button">Применить фильтр</button>
+              <button class="btn btn-ghost" type="button">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="sort-row" role="group" aria-label="Сортировка результатов">
+            <span class="sort-label">Сортировка:</span>
+            <span class="field field-compact">
+              <label for="sort-field">Поле сортировки</label>
+              <select class="select" id="sort-field" name="sortBy">
+                <option value="createdAt">По дате создания</option>
+              </select>
+            </span>
+            <span class="field field-compact">
+              <label for="sort-order">Порядок</label>
+              <select class="select" id="sort-order" name="sortOrder">
+                <option value="desc">По убыванию</option>
+                <option value="asc">По возрастанию</option>
+              </select>
+            </span>
+          </div>
+        </form>
+
+        <div class="active-filters" id="active-filters" aria-label="Активные фильтры"></div>
+
+        <div class="result-meta">
+          <p id="result-meta">Найдено 0 помещений</p>
+        </div>
+
+        <ul class="record-list" id="premises-list" aria-live="polite" aria-label="Список помещений"></ul>
+
+        <nav class="pagination" id="pagination" aria-label="Постраничная навигация по реестру помещений"></nav>
+
+        <p class="console-hint" id="console-help">
+          <strong>Демонстрация в консоли (лабораторная №6):</strong> обработчики событий ещё не подключены. Вызывайте функции глобального модуля из консоли браузера: <code>PremisesApp.applyFiltersFromUI()</code>, <code>PremisesApp.openDetails('PR-001')</code>, <code>PremisesApp.openAddForm()</code>, <code>PremisesApp.submitForm()</code>, <code>PremisesApp.addObj({...})</code>, <code>PremisesApp.editObj('PR-001', {...})</code>, <code>PremisesApp.removeObj('PR-001')</code>, <code>PremisesApp.setPage(6, 6)</code>, <code>PremisesApp.setUser(null)</code>.
+        </p>
+      </section>
+
+      <!-- Экран 2. Карточка просмотра помещения -->
+      <section id="details-screen" class="screen" hidden aria-labelledby="detail-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Помещения / карточка</p>
+            <h1 id="detail-title">Карточка помещения</h1>
+            <p class="lead">Сведения выводятся в DOM методом <strong>PremisesView.renderDetails()</strong> по вызову <code>PremisesApp.showDetails(id)</code>.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button">← К реестру</button>
+          </div>
+        </div>
+
+        <div class="details-layout">
+          <article class="card detail-card">
+            <div class="detail-heading">
+              <h2 id="detail-description">Описание помещения</h2>
+              <span id="detail-status"></span>
+            </div>
+            <dl class="details-grid">
+              <div><dt>Полный номер</dt><dd id="detail-number">—</dd></div>
+              <div><dt>Тип помещения</dt><dd id="detail-type">—</dd></div>
+              <div><dt>Подразделение</dt><dd id="detail-department">—</dd></div>
+              <div><dt>Корпус</dt><dd id="detail-building">—</dd></div>
+              <div><dt>Этаж</dt><dd id="detail-floor">—</dd></div>
+              <div><dt>Номер на этаже</dt><dd id="detail-room">—</dd></div>
+              <div><dt>Площадь</dt><dd id="detail-area">—</dd></div>
+              <div><dt>Стоимость</dt><dd id="detail-cost">—</dd></div>
+              <div><dt>Вид ремонта</dt><dd id="detail-repair">—</dd></div>
+              <div><dt>Автор записи</dt><dd id="detail-author">—</dd></div>
+              <div><dt>Дата создания</dt><dd id="detail-created">—</dd></div>
+              <div><dt>Фотография (photoLink)</dt><dd id="detail-photo">—</dd></div>
+            </dl>
+            <div class="detail-actions">
+              <button class="btn btn-secondary" id="detail-edit-btn" type="button" data-edit-only>Редактировать</button>
+              <button class="btn btn-ghost" id="detail-delete-btn" type="button" data-delete-only>Удалить помещение</button>
+            </div>
+          </article>
+
+          <aside class="card aside-panel" aria-label="Пояснение к карточке">
+            <h2>Как открыть карточку</h2>
+            <p>В консоли браузера выполните:</p>
+            <ul class="aside-list">
+              <li><code>PremisesApp.showDetails('PR-001')</code> — открыть карточку помещения 14105;</li>
+              <li><code>PremisesApp.showRegistry()</code> — вернуться к реестру;</li>
+              <li><code>PremisesApp.openEditForm('PR-001')</code> — открыть форму редактирования;</li>
+              <li><code>PremisesApp.removeObj('PR-001')</code> — удалить объект из коллекции и DOM.</li>
+            </ul>
+            <p class="hint-note mt-14">Кнопки «Редактировать» и «Удалить» видны только пользователю с соответствующей ролью.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Экран 3. Форма добавления / редактирования помещения -->
+      <section id="form-screen" class="screen" hidden aria-labelledby="form-title">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">Помещения / форма</p>
+            <h1 id="form-title">Добавить помещение</h1>
+            <p class="lead">Форма связана с моделью через методы <strong>PremisesApp.submitForm()</strong> и <strong>PremisesApp.openEditForm(id)</strong>.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" type="button">← К реестру</button>
+          </div>
+        </div>
+
+        <div class="form-layout">
+          <form class="card form-card" id="premise-form" action="#form-screen" method="get">
+            <fieldset class="form-section">
+              <legend class="form-section-title">Описание и расположение помещения</legend>
+              <div class="form-grid">
+                <div class="field field-full">
+                  <label for="form-description">Описание <span class="required">*</span></label>
+                  <input class="input" id="form-description" name="description" type="text" maxlength="199" placeholder="Например, Лаборатория прикладной информатики (корпус 1, этаж 4, каб. 105)" required>
+                  <span class="field-hint">Обязательное поле, длина меньше 200 символов.</span>
+                </div>
+                <div class="field">
+                  <label for="form-type">Тип помещения <span class="required">*</span></label>
+                  <select class="select" id="form-type" name="type" required>
+                    <option>Лаборатория</option>
+                    <option>Кабинет руководителя</option>
+                    <option>Приёмная руководителя</option>
+                    <option>Учебное помещение</option>
+                    <option>Цех</option>
+                    <option>Столовая</option>
+                    <option>Склад</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="form-building">Код корпуса <span class="required">*</span></label>
+                  <input class="input" id="form-building" name="building" type="number" min="1" max="99" placeholder="1–99" required>
+                </div>
+                <div class="field">
+                  <label for="form-floor">Код этажа <span class="required">*</span></label>
+                  <input class="input" id="form-floor" name="floor" type="number" min="1" max="99" placeholder="1–99" required>
+                </div>
+                <div class="field">
+                  <label for="form-room">Номер на этаже <span class="required">*</span></label>
+                  <input class="input" id="form-room" name="room" type="number" min="1" max="999" placeholder="1–999" required>
+                </div>
+                <div class="field">
+                  <label for="form-number-preview">Полный номер (формируется автоматически)</label>
+                  <span class="form-static" id="form-number-preview" role="status">—</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-title">Характеристики и закрепление</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="form-area">Площадь, м² <span class="required">*</span></label>
+                  <input class="input" id="form-area" name="area" type="number" min="0.1" step="0.1" placeholder="Например, 68.0" required>
+                </div>
+                <div class="field">
+                  <label for="form-cost">Стоимость, руб. <span class="required">*</span></label>
+                  <input class="input" id="form-cost" name="cost" type="number" min="0" step="0.01" placeholder="Например, 184500" required>
+                </div>
+                <div class="field">
+                  <label for="form-status">Статус <span class="required">*</span></label>
+                  <select class="select" id="form-status" name="status" required>
+                    <option>Закреплено</option>
+                    <option>Свободно</option>
+                    <option>В ремонте</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="form-department">Подразделение <span class="required">*</span></label>
+                  <input class="input" id="form-department" name="department" type="text" placeholder="Например, Лаборатория № 5" required>
+                </div>
+                <div class="field">
+                  <label for="form-repair">Вид ремонта</label>
+                  <select class="select" id="form-repair" name="repairType">
+                    <option value="">Не указано</option>
+                    <option value="Плановый">Плановый</option>
+                    <option value="Форс-мажор">Форс-мажор</option>
+                  </select>
+                  <span class="field-hint">Обязателен для статуса «В ремонте».</span>
+                </div>
+                <div class="field">
+                  <label for="form-photo">Ссылка на фотографию (photoLink)</label>
+                  <input class="input" id="form-photo" name="photoLink" type="text" placeholder="photos/premise-14105.jpg">
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="hint-note" id="form-author-note">Автор и дата создания заполняются автоматически.</p>
+            <p class="hint-note">Кнопка «Сохранить» в лабораторной №6.b вызывается из консоли: <code>PremisesApp.submitForm()</code>. Для отмены — <code>PremisesApp.showRegistry()</code>.</p>
+
+            <div class="form-actions">
+              <button class="btn" id="form-save-btn" type="button">Добавить в коллекцию</button>
+              <button class="btn btn-ghost" id="form-cancel-btn" type="button">Отмена</button>
+            </div>
+          </form>
+
+          <aside class="card aside-panel" aria-label="Подсказка по работе с моделью">
+            <h2>Правила формирования номера</h2>
+            <p>Полный номер помещения — это конкатенация кода корпуса (1–2 цифры), кода этажа (1–2 цифры) и номера на этаже (1–3 цифры). Например, корпус 1, этаж 4, кабинет 105 дают номер 14105.</p>
+            <ul class="aside-list">
+              <li>ID объекта генерируется автоматически (PR-025 и далее).</li>
+              <li>Поля author и createdAt при редактировании не изменяются.</li>
+              <li>Номер помещения должен быть уникальным.</li>
+              <li>Добавление и изменение проверяются методом <code>validateObj()</code>.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== Подвал портала ==================== -->
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-content">
+      <div>
+        <p class="footer-brand">АИС «Электронный реестр помещений»</p>
+        <p>Учебный проект по технологиям программирования: лабораторная работа №6 (JavaScript + DOM). Данные хранятся в JavaScript-коллекции, отображаются через DOM API без сторонних библиотек и без табличной вёрстки.</p>
+      </div>
+      <div>
+        <p class="footer-title">Разделы</p>
+        <ul class="footer-links">
+          <li><a href="#registry-screen">Реестр помещений</a></li>
+          <li><a href="#stat-grid">Сводка</a></li>
+          <li><a href="#filter-form">Поиск и фильтры</a></li>
+          <li><a href="#premises-list">Список помещений</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Документация</p>
+        <ul class="footer-links">
+          <li>Модуль: PremisesApp</li>
+          <li>Модель: PremiseCollection</li>
+          <li>Представление: PremisesView</li>
+          <li>Техподдержка: support@enterprise.by</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 АИС «Электронный реестр помещений»</span>
+      <span>Лабораторная работа №6 · JavaScript + DOM · MVC</span>
+    </div>
+  </footer>
+
+  <script src="model.js"></script>
+  <script src="view.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

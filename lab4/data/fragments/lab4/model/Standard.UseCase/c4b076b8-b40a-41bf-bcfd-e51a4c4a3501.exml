@@ -1,0 +1,131 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Отчет: динамика площадей" version="4">
+  <OBJECT>
+    <ID name="Отчет: динамика площадей" mc="Standard.UseCase" uid="c4b076b8-b40a-41bf-bcfd-e51a4c4a3501"/>
+    <PID name="Use Case Model" mc="Standard.Package" uid="0ab6a448-a9bb-459e-adf7-aba1d441f7fe"/>
+    <ATTRIBUTES>
+      <ATT name="IsElementary">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Отчет: динамика площадей]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="Used">
+        <OBJECT>
+          <ID name="" mc="Standard.UseCaseDependency" uid="323c4d03-a980-48f5-8c6f-a3a4d0da922d"/>
+          <ATTRIBUTES>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Target">
+              <ID name="Идентификация пользователя" mc="Standard.UseCase" uid="f109bc0a-5c37-40db-bf0d-ea382aa73385"/>
+            </LINK>
+            <LINK relation="Extension">
+              <FOREIGNID name="include" mc="Infrastructure.Stereotype" uid="00000000-0000-9c49-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+      <COMP relation="OwnedBehavior">
+        <COMPID name="Activity" mc="Standard.Activity" uid="35d5a9ce-1014-4771-a1e4-30be7614db8c"/>
+      </COMP>
+      <COMP relation="Descriptor">
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="85b1a761-ff4c-4030-a300-59089ee22942"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Осуществляется руководителями предприятия. Позволяет просмотреть динамику изменения количества площадей помещений у заданного подразделения за заданный период – количество по годам]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="description" mc="Infrastructure.NoteType" uid="00000000-0000-3e81-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="108fd58c-2172-4dad-8f27-e24754d2c405"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Вариант использования начинает выполняться, когда руководитель подключается к системе и вводит своё имя и пароль. Система проверяет правильность пароля (Е-1) и выводит возможные действия: сформировать отчёт, выход.
+Если выбрано действие «Сформировать отчёт», S-1: выполняется сценарий формирования отчёта.
+Если выбран пункт «Выход», прецедент завершается.
+]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="constraint" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-251b-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="a92e9051-526f-4274-8e57-f0d5246bfebc"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[S-1: Формирование отчёта.
+Система запрашивает период (год начала, год окончания) и подразделение. Руководитель вводит данные (Е-2). Система формирует и отображает динамику изменения количества площадей помещений у указанного подразделения по годам. Прецедент начинается сначала.
+]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="non-functional constraint" mc="Infrastructure.NoteType" uid="00bc0c08-0000-242c-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="5c85b503-68c7-4604-81e6-2ae7fe6680ae"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Е-1: Введено неправильное имя или пароль. Пользователь должен повторить ввод или завершить прецедент.
+Е-2: Введён некорректный период или за указанный период нет данных. Система выдаёт сообщение. Руководитель должен повторить ввод или завершить прецедент.
+]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="exception" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2519-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="6a682c75-76f9-42a8-a2fe-c1c39e6d83c8"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Руководитель авторизован в системе.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="precondition" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2515-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="2c098c4e-4543-4e03-823c-3ba940c19b32"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Отчёт сформирован.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="postcondition" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2517-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

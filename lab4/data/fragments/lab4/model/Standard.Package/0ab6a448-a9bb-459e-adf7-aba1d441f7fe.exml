@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Use Case Model" version="4">
+  <OBJECT>
+    <ID name="Use Case Model" mc="Standard.Package" uid="0ab6a448-a9bb-459e-adf7-aba1d441f7fe"/>
+    <PID name="Use Case View" mc="Standard.Package" uid="ee090a54-bf56-49e4-a939-1ca0a6a1af1b"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Use Case Model]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="Директор" mc="Standard.Actor" uid="431fa0c7-f0d5-4a2a-a9ab-6d85e617f2a6"/>
+        <COMPID name="Администратор" mc="Standard.Actor" uid="6bb6fe53-3162-4e47-a42e-d7e2fdac644e"/>
+        <COMPID name="Руководитель" mc="Standard.Actor" uid="32e87818-a53d-43d8-aa32-d286a200fc7d"/>
+        <COMPID name="Пользователь" mc="Standard.Actor" uid="157b74f6-c41c-42b9-b181-b7bfc738c9c0"/>
+        <COMPID name="Идентификация пользователя" mc="Standard.UseCase" uid="f109bc0a-5c37-40db-bf0d-ea382aa73385"/>
+        <COMPID name="Подписание и внесение документа" mc="Standard.UseCase" uid="51664b09-e989-4aef-bf37-3a9feda35662"/>
+        <COMPID name="Получение информации" mc="Standard.UseCase" uid="f4ffa3a2-7c91-4854-a461-e8b87c186ef2"/>
+        <COMPID name="Изменение данных в системе" mc="Standard.UseCase" uid="13b71621-7030-4817-be9a-97efa47b101f"/>
+        <COMPID name="Отчет: помещения на дату" mc="Standard.UseCase" uid="9fdd3081-9a89-4085-bf73-ba57fcc3f2c2"/>
+        <COMPID name="Отчет: иерархия подразделений" mc="Standard.UseCase" uid="10975dd0-4b2d-40dd-ae01-af9868c33949"/>
+        <COMPID name="Отчет: динамика площадей" mc="Standard.UseCase" uid="c4b076b8-b40a-41bf-bcfd-e51a4c4a3501"/>
+      </COMP>
+      <COMP relation="Product">
+        <COMPID name="Main" mc="Standard.UseCaseDiagram" uid="1c9c3454-bd18-4406-baab-07b86ac9815e"/>
+        <COMPID name="Обновленная диаграмма вариантов использования" mc="Standard.UseCaseDiagram" uid="2b152788-4974-4969-b065-951942b6158a"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

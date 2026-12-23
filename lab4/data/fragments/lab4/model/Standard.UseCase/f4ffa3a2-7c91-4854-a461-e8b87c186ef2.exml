@@ -1,0 +1,126 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Получение информации" version="4">
+  <OBJECT>
+    <ID name="Получение информации" mc="Standard.UseCase" uid="f4ffa3a2-7c91-4854-a461-e8b87c186ef2"/>
+    <PID name="Use Case Model" mc="Standard.Package" uid="0ab6a448-a9bb-459e-adf7-aba1d441f7fe"/>
+    <ATTRIBUTES>
+      <ATT name="IsElementary">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Получение информации]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="Used">
+        <OBJECT>
+          <ID name="" mc="Standard.UseCaseDependency" uid="c57ce5cf-5217-41be-9923-2a05d668c9af"/>
+          <ATTRIBUTES>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Target">
+              <ID name="Идентификация пользователя" mc="Standard.UseCase" uid="f109bc0a-5c37-40db-bf0d-ea382aa73385"/>
+            </LINK>
+            <LINK relation="Extension">
+              <FOREIGNID name="include" mc="Infrastructure.Stereotype" uid="00000000-0000-9c49-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+      <COMP relation="OwnedBehavior">
+        <COMPID name="Activity" mc="Standard.Activity" uid="1b2c8507-0887-4f13-b70c-f44a747baf1c"/>
+      </COMP>
+      <COMP relation="Descriptor">
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="3afe3763-eb60-47be-8b9b-30f0f8e6ff5d"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Осуществляется администратором. Позволяет просмотреть информацию о документах, внесенных директором в систему.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="description" mc="Infrastructure.NoteType" uid="00000000-0000-3e81-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="b6ccb2c3-a5bc-4e04-b9de-e3d6e0fdfa6e"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Вариант использования начинает выполняться, когда администратор выбирает пункт «Просмотр информации о документах». Система отображает список документов, внесенных директором (с указанием типа документа, даты и номера). Администратор выбирает нужный документ из списка (Е-1). Система отображает подробную информацию о выбранном документе (позиции, помещения, подразделения). Администратор просматривает информацию. Прецедент завершается.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="constraint" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-251b-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="d385d37b-0a53-4c14-bd37-5e18f0e5c6b6"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Не требуются.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="non-functional constraint" mc="Infrastructure.NoteType" uid="00bc0c08-0000-242c-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="fec0c7f1-43c9-4f13-b5b2-fa1a5f300a64"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Е-1: Введен несуществующий номер документа или документов в системе нет. Система выдает сообщение об отсутствии данных. Администратор должен повторить ввод или завершить прецедент.
+Е-2: Администратор закрыл окно просмотра, не выбрав документ. Прецедент завершается.
+]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="exception" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2519-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="3f01d882-6c97-4a49-bdb5-9be5df537957"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Администратор авторизован в системе. В системе имеются документы, внесенные директором.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="precondition" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2515-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="" mc="Infrastructure.Note" uid="d547ced0-d5d9-47de-857e-fce1b13f31ef"/>
+          <ATTRIBUTES>
+            <ATT name="Content"><![CDATA[Администратор ознакомлен с информацией о документах, внесенных директором.]]></ATT>
+            <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
+            <ATT name="Name"></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Model">
+              <FOREIGNID name="postcondition" mc="Infrastructure.NoteType" uid="00bc0b8c-0000-2517-0000-000000000000"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

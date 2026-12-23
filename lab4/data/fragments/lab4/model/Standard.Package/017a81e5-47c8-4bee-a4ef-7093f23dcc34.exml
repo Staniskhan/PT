@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Представление (Boundary)" version="4">
+  <OBJECT>
+    <ID name="Представление (Boundary)" mc="Standard.Package" uid="017a81e5-47c8-4bee-a4ef-7093f23dcc34"/>
+    <PID name="Статическая модель" mc="Standard.Package" uid="e92799ec-b806-456d-96be-8c12697c9558"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Представление (Boundary)]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="ФормаПомещения" mc="Standard.Class" uid="a0ed56bb-5f08-4de2-ba96-ce049fa568c0"/>
+        <COMPID name="ФормаАвторизации" mc="Standard.Class" uid="bf59c03f-7b08-466f-aecd-be007b020a1e"/>
+        <COMPID name="Представление" mc="Standard.Interface" uid="f7993c16-a577-42fc-8cf2-8bdbd4f593f5"/>
+        <COMPID name="ФормаДокумента" mc="Standard.Class" uid="2a3b7e14-4bdd-46f0-b4ec-f5ef8e5a8255"/>
+        <COMPID name="ФормаОтчета" mc="Standard.Class" uid="792d010f-da8b-478f-93af-3d25712ac708"/>
+      </COMP>
+      <COMP relation="DependsOnDependency">
+        <OBJECT>
+          <ID name="зависит от" mc="Infrastructure.Dependency" uid="72b46148-ef65-4f43-9b84-5a4f318dff93"/>
+          <ATTRIBUTES>
+            <ATT name="Name"><![CDATA[зависит от]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="DependsOn">
+              <ID name="Управление (Control)" mc="Standard.Package" uid="cb787169-3c76-4e6a-992a-9f3ae8cfc831"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+      <COMP relation="Product">
+        <COMPID name="Диаграмма классов — Представление (Boundary)" mc="Standard.ClassDiagram" uid="a18ead6f-b750-47a2-9fe7-f79fd48c89a8"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

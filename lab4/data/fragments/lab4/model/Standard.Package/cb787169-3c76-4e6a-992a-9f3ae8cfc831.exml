@@ -1,0 +1,44 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Управление (Control)" version="4">
+  <OBJECT>
+    <ID name="Управление (Control)" mc="Standard.Package" uid="cb787169-3c76-4e6a-992a-9f3ae8cfc831"/>
+    <PID name="Статическая модель" mc="Standard.Package" uid="e92799ec-b806-456d-96be-8c12697c9558"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Управление (Control)]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="ХранилищеБД" mc="Standard.Class" uid="bba9a371-e781-4d66-9a28-6c6c564a16a5"/>
+        <COMPID name="КонтроллерДокументов" mc="Standard.Class" uid="985e2c17-c0f5-4909-a6e9-0d209d4a21bb"/>
+        <COMPID name="КонтроллерАвторизации" mc="Standard.Class" uid="4a8a49d3-41c6-417a-8752-b2873d7dc527"/>
+        <COMPID name="ИнтерфейсХранилища" mc="Standard.Interface" uid="ef967080-e927-447e-af88-82fd3424bd09"/>
+        <COMPID name="БазовыйКонтроллер" mc="Standard.Class" uid="4168198c-7542-4c0e-990e-6a2a8db38449"/>
+        <COMPID name="КонтроллерПомещений" mc="Standard.Class" uid="49919c33-90d9-4a9f-88a5-7f4da06e84d2"/>
+        <COMPID name="КонтроллерОтчетов" mc="Standard.Class" uid="840f6e39-946f-42b9-9bb1-77bdd5898315"/>
+      </COMP>
+      <COMP relation="DependsOnDependency">
+        <OBJECT>
+          <ID name="зависит от" mc="Infrastructure.Dependency" uid="f2360466-b7fb-47fc-ad70-f298453e60c3"/>
+          <ATTRIBUTES>
+            <ATT name="Name"><![CDATA[зависит от]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="DependsOn">
+              <ID name="Модель (Entity)" mc="Standard.Package" uid="2d713f4e-77e8-4ee1-9efd-9244063c9bde"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
+      <COMP relation="Product">
+        <COMPID name="Диаграмма классов — Управление (Control)" mc="Standard.ClassDiagram" uid="cf6ea7f1-2649-47b1-abbe-bc371126e75b"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>
