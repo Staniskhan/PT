@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="examples">
+        <item>Пример 1: a = 1, b = 2, x = 3</item>
+        <item>Пример 2: a = −2, b = 5, x = 4</item>
+        <item>Пример 3: a = 0,5, b = −3, x = 2</item>
+        <item>Пример 4: a = 1, b = 0, x = −3</item>
+        <item>Свои значения</item>
+    </string-array>
+    <color name="accent">#D9534F</color>
+    <color name="axis">#8A99B5</color>
+    <color name="black">#000000</color>
+    <color name="blue">#2F5597</color>
+    <color name="blue_dark">#24457C</color>
+    <color name="blue_soft">#E8EEF8</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="card_stroke">#D8DEEA</color>
+    <color name="error">#B42318</color>
+    <color name="error_bg">#FDECEA</color>
+    <color name="grid">#E3E8F2</color>
+    <color name="muted">#8A94A6</color>
+    <color name="navy">#1F3864</color>
+    <color name="screen_bg">#F3F5F9</color>
+    <color name="success">#1F7A4D</color>
+    <color name="success_bg">#E5F4EC</color>
+    <color name="text_primary">#1C2433</color>
+    <color name="text_secondary">#5F6B7F</color>
+    <color name="white">#FFFFFF</color>
+    <string name="app_name">Функция y = ax² + bx</string>
+    <string name="subtitle_main">Лабораторная работа №8 · Вариант 9 · y = a·x² + b·x</string>
+    <string name="title_main">Квадратичная функция</string>
+    <style name="Base.Theme.FunctionApp" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/blue_soft</item>
+        <item name="colorOnPrimaryContainer">@color/navy</item>
+        <item name="colorSecondary">@color/blue</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/card_bg</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/screen_bg</item>
+        <item name="android:statusBarColor">@color/screen_bg</item>
+        <item name="android:navigationBarColor">@color/screen_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.FunctionApp.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="TextAppearance.FunctionApp.Muted" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.FunctionApp.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/navy</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+    <style name="Theme.FunctionApp" parent="Base.Theme.FunctionApp"/>
+    <style name="Widget.FunctionApp.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="backgroundTint">@color/blue</item>
+    </style>
+    <style name="Widget.FunctionApp.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeColor">@color/blue</item>
+        <item name="android:textColor">@color/blue</item>
+    </style>
+    <style name="Widget.FunctionApp.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+</resources>

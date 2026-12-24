@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Функция y = ax² + bx</string>
+    <string name="title_main">Квадратичная функция</string>
+    <string name="subtitle_main">Лабораторная работа №8 · Вариант 9 · y = a·x² + b·x</string>
+</resources>

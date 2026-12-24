@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\layout_activity_about.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\layout\\activity_about.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\drawable_bg_result.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\drawable\\bg_result.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\layout_activity_main.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "com.staniskhan.functionapp-debug-4:/layout_activity_about.xml.flat",
+        "source": "com.staniskhan.functionapp-main-6:/layout/activity_about.xml"
+    },
+    {
+        "merged": "com.staniskhan.functionapp-debug-4:/layout_activity_main.xml.flat",
+        "source": "com.staniskhan.functionapp-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.staniskhan.functionapp-debug-4:/layout_activity_graph.xml.flat",
+        "source": "com.staniskhan.functionapp-main-6:/layout/activity_graph.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\drawable_ic_launcher.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\drawable\\ic_launcher.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\drawable_bg_error.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\drawable\\bg_error.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\drawable_bg_header.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\drawable\\bg_header.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\drawable_bg_pill.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\drawable\\bg_pill.xml"
+    },
+    {
+        "merged": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-debug-4:\\layout_activity_graph.xml.flat",
+        "source": "D:\\progs\\gradle\\daemon\\8.13\\com.staniskhan.functionapp-main-6:\\layout\\activity_graph.xml"
+    }
+]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="examples">
+        <item>Пример 1: a = 1, b = 2, x = 3</item>
+        <item>Пример 2: a = −2, b = 5, x = 4</item>
+        <item>Пример 3: a = 0,5, b = −3, x = 2</item>
+        <item>Пример 4: a = 1, b = 0, x = −3</item>
+        <item>Свои значения</item>
+    </string-array>
+</resources>
